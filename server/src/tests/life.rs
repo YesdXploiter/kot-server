@@ -215,7 +215,10 @@ fn world_lives_for_two_weeks() {
         assert!(!ritual::runs(bot) || bot.socket_gems().count() as i64 == sockets, "{}: a ritual with an empty socket", bot.id);
         assert!(bot.gold >= 0 && bot.orbs >= 0 && bot.artifacts.values().all(|count| *count >= 0) && bot.potions.values().all(|count| *count >= 0));
         let away = world.clock.unwrap() - bot.seen;
-        assert!(bot.parcels.len() < 10 || away > 2.0 * DAY, "{}: {} letters are not opened, away for {:.0} h", bot.id, bot.parcels.len(), away / HOUR);
+        // Prizes won in an event right before leaving wait for the next visit
+        let (prizes, letters): (Vec<_>, Vec<_>) = bot.parcels.iter().partition(|note| matches!(note.what, What::Mark { .. } | What::Loot { .. }));
+        assert!((letters.len() < 10 && prizes.len() < 30) || away > 2.0 * DAY, "{}: {} letters and {} prizes are not opened, away for {:.0} h",
+                bot.id, letters.len(), prizes.len(), away / HOUR);
     }
     assert!(world.tables.values().all(|table| table.members.len() <= league::SIZE));
     assert!(world.accounts.values().all(|one| league_game::table_of(&world, one).is_some_and(|table| one.is_bot() || world.tables[&table].members.len() == league::SIZE)));

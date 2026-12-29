@@ -12,9 +12,11 @@ There are no ads and no purchases for real money. What the original sold only fo
 
 ## Quick start
 
-You need [Rust](https://rustup.rs) 1.95 or newer, a phone with the game installed and `adb`. Everything was made and tested on Windows; the code has nothing that ties it to Windows, but nobody has tried other systems yet. The commands are for PowerShell or a Unix shell.
+You need a phone with the game installed and [`adb`](https://developer.android.com/tools/releases/platform-tools). Everything was made and tested on Windows; the code has nothing that ties it to Windows, but nobody has tried other systems yet. The commands are for PowerShell or a Unix shell.
 
-1. Build:
+1. Download the archive for Windows from [Releases](https://github.com/YesdXploiter/kot-server/releases) and unpack it. Its programs lie beside the README: write `./patcher` and `./kot` instead of `target/release/patcher` and `target/release/kot` below.
+
+   Or build them yourself with [Rust](https://rustup.rs) 1.95 or newer:
 
        cargo build --release
 
@@ -80,7 +82,7 @@ These are private: `.gitignore` keeps them out of the repository, leave it that 
 | `patcher` | makes a copy of the game for your server; `fixes` are its changes to the game's code |
 | `content` | tables and the protocol; `homes.json` - homes with two sets of traps, `levels.json` - single levels, `maps.json` - rooms of the Catacombs and maps of the Mystic Realm, `physics.json` - physics the server sends to the game, `feast` - pictures of festival souvenirs. `reload` reads them again on the fly |
 | `panel` | the panel page: `index.html`, `css`, `img`, `js`. There is no build step, the server gives the files as they are |
-| `tools` | `install.py` puts a new version from `next` in place, `side.py` runs a trial copy next to the live server |
+| `tools` | `install.py` puts a new version from `next` in place, `side.py` runs a trial copy next to the live server, `pack.py` makes the archive for a release |
 | `docs` | descriptions, below |
 
 | Description | What about |
