@@ -1,0 +1,10 @@
+[package]
+name = "patcher"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+ring = "0.17"
+miniz_oxide = "0.8"
+crc32fast = "1"

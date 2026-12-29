@@ -1,0 +1,34 @@
+/* One set of colors, sizes and speeds for the whole page, the font and simple things. */
+:root {
+  color-scheme: dark;
+  --page: #0f0d0b; --panel: #1a1714; --well: #13110e; --button: #221e1a; --hover: #2e2823; --line: #29241f; --edge: #574e44;     /* from bottom to top */
+  --text: #f3eee7; --soft: #cfc6ba; --dim: #a1978b; --gold: #edb64b; --good: #7fc97a; --bad: #ff917d; --ice: #86c5f4;
+  --glow: rgb(237 182 75 / .13); --trim: rgb(237 182 75 / .55); --ember: rgb(255 145 125 / .14);                                  /* gold and red glows */
+  --xs: 4px; --sm: 6px; --md: 8px; --lg: 12px;                                                                                     /* spacing */
+  --round: 8px; --wide-round: 12px; --tall: 30px; --low: 24px;                                                                     /* corners, height of normal buttons and ones in rows */
+  --fast: .12s; --calm: .2s; --ease: cubic-bezier(.2, .8, .2, 1);
+  --shade: 0 12px 32px rgb(0 0 0 / .55);
+  --mono: Consolas, ui-monospace, monospace; --head: Bahnschrift, "Segoe UI", system-ui, sans-serif;
+}
+@media (pointer: coarse), (max-width: 759.9px) { :root { --tall: 40px; --low: 34px; } }                                             /* for a finger */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: radial-gradient(900px 340px at 62% -160px, #2b2117, transparent) no-repeat var(--page); color: var(--text); font: 14px/1.4 "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: 600 15px var(--head); }
+h2 { font: 600 16px/1.3 var(--head); }
+h3 { font-size: 12px; font-weight: 400; color: var(--dim); }
+.dim { color: var(--dim); }
+.bad { color: var(--bad); }
+.push { margin-left: auto; }
+.cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sm); }
+.icon { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.number, .sum, .count, time { font-variant-numeric: tabular-nums; }
+.number { text-align: right; }
+.sum { display: inline-block; }
+.link { height: auto; padding: 0; background: none; color: var(--gold); text-align: left; }
+.link:hover { background: none; color: var(--gold); text-decoration: underline; }
+.stars { color: var(--gold); }
+.none { display: grid; justify-items: center; gap: var(--sm); margin: auto; padding: var(--lg); color: var(--dim); font-size: 13px; text-align: center; }      /* empty list */
+.none .icon { width: 24px; height: 24px; opacity: .55; }

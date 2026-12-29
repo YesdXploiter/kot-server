@@ -1,0 +1,35 @@
+/* Motion: short, only position and opacity. The rest that moves on events is in js/lib/motion.js. */
+@media (prefers-reduced-motion: no-preference) {
+  button, .field, .option, .suit, .line, .switch input, .switch input::before { transition: background-color var(--fast), color var(--fast), opacity var(--fast), transform var(--fast) var(--ease); }
+  button:active:not([aria-disabled=true]):not(:disabled) { transform: scale(.95); }
+  .line { transition: background-color var(--fast), transform var(--calm) var(--ease); }                 /* rows move to their new places */
+  .line:active { transform: none; }
+  .pick::after { transition: transform var(--calm) var(--ease); }
+  .digits :is(input, .short) { transition: opacity var(--fast); }
+  .gauge::after, #bulkFill { transition: transform var(--calm) var(--ease); }
+  .slots button::before, .slots .gem { transition: transform var(--calm) var(--ease); }
+  .slots button:hover:not([aria-disabled=true]) .gem { transform: translateY(calc(-3 * var(--u))) scale(1.04); }
+
+  /* dialogs, drawers and tooltips come out of their button and go back */
+  dialog, .drawer, #menu, #said, #tip { transition: opacity var(--fast), transform var(--calm) var(--ease), display var(--calm) allow-discrete, overlay var(--calm) allow-discrete; opacity: 0; transform: translateY(var(--from, -6px)) scale(.98); }
+  dialog[open], .drawer:popover-open, #menu:popover-open, #said:popover-open, #tip:popover-open { opacity: 1; transform: none; }
+  @starting-style { dialog[open], .drawer:popover-open, #menu:popover-open, #said:popover-open, #tip:popover-open { opacity: 0; transform: translateY(var(--from, -6px)) scale(.98); } }
+  dialog { --from: 10px; }
+  #tip:popover-open { transition-delay: .1s; }
+  dialog::backdrop { transition: opacity var(--calm), display var(--calm) allow-discrete, overlay var(--calm) allow-discrete; opacity: 0; }
+  dialog[open]::backdrop { opacity: 1; }
+  @starting-style { dialog[open]::backdrop { opacity: 0; } }
+
+  .bar, .desk > * { animation: rise .24s var(--ease) backwards; }
+  .desk > :nth-child(2) { animation-delay: .05s; }
+  .desk > :nth-child(3) { animation-delay: .1s; }
+  #halt, #bulk, #lost, .save.on { animation: rise var(--calm) var(--ease); }
+  [aria-busy=true] { animation: wait .5s .15s ease-in-out infinite alternate; }
+  #lost .dot { animation: wait .6s infinite alternate; }
+  #seekLayout.busy::before { animation: fill var(--most) linear var(--spent) backwards; }
+  #scheme .thing { transform-box: fill-box; transform-origin: center; animation: land .24s var(--ease) backwards calc(var(--n) * 40ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes wait { to { opacity: .4; } }
+  @keyframes fill { from { transform: scaleX(0); } }
+  @keyframes land { from { opacity: 0; transform: scale(.4); } }
+}

@@ -1,0 +1,83 @@
+/* Account list. */
+.list { --row: 30px; --columns: 20px minmax(70px, 1fr) 28px 44px minmax(0, 116px) 44px 46px; }
+.list.seated { --columns: 20px minmax(90px, 1fr) 28px 44px 44px 46px; }
+@media (pointer: coarse), (max-width: 759.9px) { .list { --row: 44px; } }
+.seated [data-sort=league], .seated .line .league { display: none; }          /* the league is already in the table heading */
+.list > .row:first-child { flex-wrap: nowrap; }
+.list .field { flex: 1 1 110px; }
+#league { flex: 0 1 150px; }
+#league:not([value="0"]) { box-shadow: inset 0 0 0 1px var(--trim); }
+#marks { gap: 2px; }
+#marks button { padding: 0 var(--md); }
+#marks [data-icon=online] .icon { color: var(--good); }
+:is(#marks [data-icon=swords], #marks [data-icon=report], #marks [data-icon=ban], #tabs .hot) > .icon { color: var(--bad); }
+.heads, .line { display: grid; grid-template-columns: var(--columns); align-items: center; gap: 0 9px; padding: 0 var(--md); }
+.heads { padding-right: 18px; }
+.heads button, .heads button[data-icon] { justify-content: start; gap: 2px; width: auto; height: var(--low); padding: 0; background: none; font-size: 12px; opacity: 1; }
+.heads button:hover:enabled, .heads button[aria-current] { background: none; color: var(--text); }
+.heads button.number { justify-content: end; }
+#rows { position: relative; overflow: hidden auto; margin-right: calc(-1 * var(--md)); padding-right: var(--md); border-radius: var(--round); scrollbar-gutter: stable; }
+#rows:focus-visible { outline: none; }
+#rows:focus-visible .line[aria-selected=true] { outline: 2px solid var(--gold); outline-offset: -2px; }
+#space { position: relative; }
+.line { position: absolute; top: 0; left: 0; right: 0; height: var(--row); border-radius: var(--round); font-size: 13px; white-space: nowrap; cursor: pointer; }
+.line:hover { background: var(--button); }
+.line.picked { background: rgb(237 182 75 / .08); }
+.line[aria-selected=true] { background: var(--hover); box-shadow: inset 2px 0 var(--gold); }
+.line.picked[aria-selected=true] { background: rgb(237 182 75 / .17); }
+.line .name { display: flex; align-items: center; gap: 5px; height: 100%; min-width: 0; color: var(--soft); }
+.line .badge { display: inline-flex; flex: none; align-items: center; gap: 2px; color: var(--bad); font-size: 12px; font-weight: 400; }
+.line .badge .icon { width: 13px; height: 13px; }
+.line.human .name { color: var(--text); font-weight: 600; }
+.line.other, .line.other .name { color: var(--dim); font-weight: 400; opacity: .7; }
+.line > :nth-last-child(-n + 3) { color: var(--soft); }
+.place { flex: none; min-width: 18px; margin-right: 3px; text-align: right; font-weight: 400; color: var(--dim); }
+.line.draft .name::after { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+/* the check box replaces the dot when the mouse is over the row or someone is selected */
+.first { display: grid; place-items: center; height: 100%; margin: 0 -4px 0 -8px; }
+.first > * { grid-area: 1 / 1; }
+.first .tick, #all .tick, .all .tick { opacity: 0; }
+.line:hover .tick, #all:is(:hover, :focus-visible) .tick, .all .tick, .picking .tick { opacity: 1; }
+.line:hover .dot, .picking .line .dot { opacity: 0; }
+#all, .all { height: 100%; margin-left: -6px; }
+#all { opacity: .8; }
+#all .tick { opacity: .7; }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.dot.off { border: 1px solid var(--edge); }
+.dot.on { background: var(--good); }
+.dot.war { background: var(--bad); }
+.dot.ice { background: var(--ice); }
+
+.line.table { display: flex; align-items: end; padding-bottom: 5px; border-radius: 0; border-bottom: 1px solid var(--line); cursor: default; font-weight: 600; }
+.line.table .dim { font-weight: 400; }
+.line.table:hover { background: none; }
+.line.table button { width: var(--low); height: var(--low); margin-bottom: -4px; padding: 0; background: none; }
+.line.table .all { width: 20px; }
+
+#bulk { position: relative; margin: 0 -10px -10px; padding: var(--md) 10px 10px; border-top: 1px solid var(--line); border-radius: 0 0 var(--wide-round) var(--wide-round); background: var(--button); overflow: hidden; }
+#bulkNone { background: var(--glow); color: var(--gold); }
+#bulkNone .count { color: inherit; font-weight: 600; }
+#bulkActs { gap: 1px; }
+#bulkActs button { background: none; }
+#bulkActs button:hover { background: var(--hover); }
+#bulkFill { position: absolute; inset: 0 0 auto; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+/* Narrower list: first the shield goes, then the league, then the words in the filter. */
+@container (max-width: 459.9px) {
+  .heads, .line { --columns: 20px minmax(70px, 1fr) 28px 44px minmax(0, 116px) 46px; }
+  .seated .heads, .seated .line { --columns: 20px minmax(90px, 1fr) 28px 44px 46px; }
+  :is(.heads, .line:not(.table)) > :nth-child(6) { display: none; }
+  #marks button:is(:disabled, [aria-disabled=true]) { display: none; }
+}
+@container (max-width: 409.9px) {
+  .heads, .line, .seated .heads, .seated .line { --columns: 20px minmax(50px, 1fr) 26px 42px 44px; column-gap: 7px; }
+  :is(.heads, .line:not(.table)) > :nth-child(5) { display: none; }
+  #league { flex: 0 1 auto; min-width: 46px; }
+  #league[value="0"] > span { display: none; }
+  .list .field { flex-basis: 70px; }
+  .list .row { gap: var(--xs); }
+  #kinds button, #marks button { gap: 4px; padding: 0 6px; }
+}
+@container (max-width: 279.9px) { .list #kinds button, .list #marks button { gap: 3px; min-width: 0; padding: 0 4px; } }
+@media (max-width: 759.9px) { .list > .row:nth-child(2) { gap: var(--sm); } #kinds button { padding: 0 7px; } #marks { gap: 0; } #marks button { gap: 3px; min-width: 28px; padding: 0 5px; } }
+@container (max-width: 409.9px) { #bulkActs { display: grid; grid-template-columns: repeat(10, 1fr); width: 100%; } #bulkActs[hidden] { display: none; } #bulkActs button { width: auto; min-width: 0; padding: 0; } }

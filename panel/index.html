@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f0d0b">
+<title>King of Thieves</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 7-7 7-7-7z' fill='%23edb64b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/desk.css">
+<link rel="stylesheet" href="css/list.css">
+<link rel="stylesheet" href="css/card.css">
+<link rel="stylesheet" href="css/gems.css">
+<link rel="stylesheet" href="css/raids.css">
+<link rel="stylesheet" href="css/log.css">
+<link rel="stylesheet" href="css/dialogs.css">
+<link rel="stylesheet" href="css/menus.css">
+<link rel="stylesheet" href="css/motion.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="bar">
+  <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 10-9 10L3 12z"/><path d="M12 2l4 10-4 10-4-10z"/></svg><span>King of Thieves</span></h1>
+  <span class="sign" id="uptime" role="img" tabindex="0" data-icon="clock" title="Server is running"><span class="dim"></span></span>
+  <div class="row" id="running" role="group" aria-label="What is on now"></div>
+  <div class="row push" id="tools" hidden>
+    <button id="letters" data-icon="letter" title="Letter to all players"></button>
+    <button id="news" data-icon="news" title="News"></button>
+    <button id="codes" data-icon="gift" title="Promo codes"></button>
+    <button id="fairs" data-icon="flag" title="Events"></button>
+    <i></i>
+    <button id="close" data-icon="wrench" title="Close for maintenance"></button>
+    <button id="save" data-icon="save" title="Save to disk"></button>
+    <button id="reload" data-icon="reload" title="Reload rules"></button>
+  </div>
+  <section class="row" id="halt" aria-label="Maintenance" hidden>
+    <span class="sign" data-icon="wrench">Server under maintenance</span>
+    <time id="haltLeft"></time>
+    <div class="group push" role="group" aria-label="Change the time">
+      <button data-add="-5" title="Shorten by 5 minutes">−5</button>
+      <button data-add="5" title="Extend by 5 minutes">+5</button>
+      <button data-add="15" title="Extend by 15 minutes">+15</button>
+    </div>
+    <button class="main" id="open">Open server</button>
+  </section>
+</header>
+<p id="lost" role="alert" hidden><span class="dot war"></span>Server not responding</p>
+
+<main class="desk" id="desk" data-view="list" hidden>
+  <section class="panel list" id="list" aria-label="Accounts">
+    <div class="row">
+      <label class="field" data-icon="search" title="Find an account (/)"><input id="find" type="search" placeholder="Name, ID" autocomplete="off"></label>
+      <button type="button" class="pick" id="league" value="0" data-icon="league" title="League"><span></span></button>
+      <div class="group" role="group" aria-label="Group">
+        <button data-group="table" data-icon="seats" title="By table"></button>
+        <button data-group="guild" data-icon="guild" title="By guild"></button>
+      </div>
+      <button id="more" data-icon="addBot" title="Add bots"></button>
+    </div>
+    <div class="row">
+      <div class="group" id="kinds" role="group" aria-label="Who to show">
+        <button data-kind="" data-name="All">All <span class="count"></span></button>
+        <button data-kind="people" data-icon="person" title="Players"><span class="count"></span></button>
+        <button data-kind="bots" data-icon="bot" title="Bots"><span class="count"></span></button>
+      </div>
+      <div class="row push" id="marks" role="group" aria-label="Filter">
+        <button data-mark="online" data-icon="online" title="Online"><span class="count"></span></button>
+        <button data-mark="raids" data-icon="swords" title="Being raided"><span class="count"></span></button>
+        <button data-mark="shield" data-icon="shield" title="Shielded"><span class="count"></span></button>
+        <button data-mark="reports" data-icon="report" title="Has reports"><span class="count"></span></button>
+        <button data-mark="banned" data-icon="ban" title="Banned"><span class="count"></span></button>
+      </div>
+    </div>
+    <div class="heads" id="heads" role="group" aria-label="Order">
+      <button id="all" role="checkbox" aria-checked="false" title="Select all filtered (Ctrl+A)"></button>
+      <button data-sort="name">Name <span></span></button>
+      <button data-sort="level" class="number" data-icon="level" title="Level"><span></span></button>
+      <button data-sort="rating" class="number" data-icon="gem" title="Rating"><span></span></button>
+      <button data-sort="league" data-icon="league" title="League"><span></span></button>
+      <button data-sort="shield" data-icon="shield" title="Shield"><span></span></button>
+      <button data-sort="seen" data-icon="clock" title="Time since last login"><span></span></button>
+    </div>
+    <div id="rows" role="listbox" aria-label="Accounts" aria-multiselectable="true" tabindex="0">
+      <div id="space" role="presentation"></div>
+      <p class="none" id="nobody" data-icon="search" hidden>Nobody found</p>
+    </div>
+    <div class="row" id="bulk" role="toolbar" aria-label="With all selected" hidden>
+      <button id="bulkNone" data-icon="cross" title="Clear selection (Esc)"><span class="count"></span></button>
+      <div class="row push" id="bulkActs">
+        <button data-deed="letter" data-icon="letter" title="Letter"></button>
+        <button data-deed="gift" data-icon="gift" title="Gift"></button>
+        <button data-deed="shield" data-icon="shield" title="Shield" value="–"></button>
+        <button data-deed="guild" data-icon="guild" title="Guild" value="–"></button>
+        <button data-deed="edit" data-icon="tune" title="Edit a field"></button>
+        <button data-deed="season" data-icon="finish" title="End league season"></button>
+        <button data-deed="raid" data-icon="swords" title="Send each a thief of similar strength"></button>
+        <button data-deed="kick" data-icon="leave" title="Kick out"></button>
+        <button data-deed="ban" class="danger" data-icon="ban" title="Ban or unban" value="–"></button>
+        <button data-deed="delete" class="danger" data-icon="trash" title="Delete"></button>
+      </div>
+      <div class="row push" id="bulkWork" role="status" hidden><span class="count"></span><button class="danger" id="bulkStop" data-icon="halt" title="Stop"></button></div>
+      <span id="bulkFill"></span>
+    </div>
+  </section>
+
+  <section class="card" id="card" aria-label="Account" tabindex="-1">
+    <p class="panel none" id="blank" data-icon="person">Select an account</p>
+    <div class="sheet" id="sheet" hidden>
+      <form class="panel top" id="profile" autocomplete="off">
+        <div class="row who">
+          <button type="button" id="back" data-icon="back" title="Back to list"></button>
+          <span class="dot" id="mark"></span>
+          <span class="sign" id="kind" role="img" tabindex="0" data-icon="person" title="Player"></span>
+          <label class="field title"><input name="name" aria-label="Name" maxlength="24" required></label>
+          <button type="button" id="code"></button>
+          <span class="dim cut" id="about"></span>
+          <div class="row acts">
+            <button type="button" id="thaw" data-icon="ice" title="Unfreeze, keep the player's version"></button>
+            <button type="button" id="graduate" data-icon="cap" title="Mark tutorial completed"></button>
+            <button type="button" id="letterTo" data-icon="letter" title="Write a letter"></button>
+            <button type="button" id="kick" data-icon="leave" title="Kick out"></button>
+            <button type="button" class="danger" id="ban" data-icon="ban" title="Ban from the game"></button>
+            <button type="button" class="danger" id="remove" data-icon="trash" title="Delete account"></button>
+          </div>
+          <div class="row save">
+            <button type="button" class="pick" id="edits" aria-expanded="false" aria-controls="editsBox" data-icon="tune" title="What is changed"><span></span></button>
+            <button type="button" id="undo" data-icon="undo" title="Undo all edits"></button>
+            <button class="main" id="keep" data-icon="check" title="Save (Ctrl+S)"><span>Save</span></button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="fact gauge" id="rating" role="img" tabindex="0" data-icon="gem" title="Rating"><span></span></span>
+          <div class="group">
+            <button type="button" class="pick" name="league" value="" data-icon="league" title="League"><span></span></button>
+            <button type="button" id="seat" data-icon="place" title="Place at the table. Show table"><span></span></button>
+            <button type="button" id="season" data-icon="finish" title="End league season"></button>
+          </div>
+          <label class="field gauge" data-icon="level" title="Level"><input type="number" name="level" min="1" required></label>
+          <button type="button" class="pick" id="mind" aria-expanded="false" aria-controls="mindBox" data-icon="skill" title="Skill" data-bot><span></span></button>
+          <i></i>
+          <label class="field" data-icon="gold" title="Gold"><input type="number" name="gold" min="0" required></label>
+          <label class="field" data-icon="orb" title="Orbs"><input type="number" name="orbs" min="0" required></label>
+          <label class="field gauge" id="picks" data-icon="key" title="Lock picks"><input type="number" name="picks" min="0" required></label>
+          <button type="button" class="pick" id="things" aria-expanded="false" aria-controls="thingBox" data-icon="bag" title="Potions, artifacts, tears, quests, Bazaar"><span></span></button>
+        </div>
+        <div class="row home" role="group" aria-label="Home and thief">
+          <div class="group">
+            <label class="field" data-icon="home" title="Dungeon"><input type="number" name="home" min="1" placeholder="–"></label>
+            <button type="button" id="place" data-icon="dice" title="Random dungeon"></button>
+          </div>
+          <button type="button" class="pick" id="layout" aria-expanded="false" aria-controls="layoutBox" data-icon="layout" title="Trap layout"><span></span></button>
+          <button type="button" class="pick" id="levels" aria-expanded="false" aria-controls="levelBox" data-icon="saw" title="Traps, Tower and Tree of Tears"><span></span></button>
+          <button type="button" class="pick" id="door" aria-expanded="false" aria-controls="doorBox" data-icon="sticker" title="Dungeon skin, door stickers and trap costumes"><span></span></button>
+          <i></i>
+          <div class="group">
+            <button type="button" class="pick" name="throne" value="" data-icon="throne" title="Throne"><span></span></button>
+            <span class="fact" id="health" role="img" tabindex="0" data-icon="heart" title="Health"><span></span></span>
+          </div>
+          <button type="button" class="pick" id="suit" aria-expanded="false" aria-controls="suitBox" data-icon="shirt" title="Costume"><span></span></button>
+          <button type="button" class="pick" id="magic" aria-expanded="false" aria-controls="magicBox" data-icon="wand" title="Spells"><span></span></button>
+          <button type="button" class="pick push" id="shield" data-icon="shield" title="Shield"><span></span></button>
+        </div>
+      </form>
+
+      <section class="panel totem" aria-label="Gems">
+        <div class="row">
+          <button type="button" class="pick" id="room" data-icon="chest" title="Storage"><span></span></button>
+          <button type="button" class="pick" id="hall" aria-expanded="false" aria-controls="hallBox" data-icon="vault" title="Treasure Hall"><span></span></button>
+          <label class="field" data-icon="ritual" title="Totem"><input type="number" name="totem" form="profile" min="1" required></label>
+          <button type="button" class="push" id="heap" data-icon="gems" title="With all gems" value="–"></button>
+        </div>
+        <div class="row">
+          <label class="field gauge" id="teeth" data-icon="tooth" title="Broken totem teeth"><input type="number" name="teeth" form="profile" min="0" required></label>
+          <span class="sign push" id="ritual" role="img" tabindex="0" data-icon="clock" title="Ritual"><span></span></span>
+          <div class="group">
+            <button id="start" data-icon="play" title="Start ritual"></button>
+            <button id="finish" data-icon="finish" title="Finish ritual"></button>
+            <button class="danger" id="drop" data-icon="halt" title="Break off ritual"></button>
+          </div>
+        </div>
+        <div class="vault"><div class="board">
+          <div class="slots" id="sockets"></div>
+          <div class="slots" id="cells"></div>
+        </div></div>
+      </section>
+
+      <section class="panel raids" aria-label="Raids, friends, guild, reports">
+        <div class="row" id="side">
+          <div class="group" id="tabs" role="group" aria-label="What to show">
+            <button type="button" data-tab="raids" data-icon="swords" title="Raids"></button>
+            <button type="button" data-tab="friends" data-icon="friends" title="Friends"><span class="count"></span></button>
+            <button type="button" data-tab="guild" data-icon="guild" title="Guild"></button>
+            <button type="button" data-tab="thefts" data-icon="robbed" title="Stolen gems"><span class="count"></span></button>
+            <button type="button" data-tab="reports" data-icon="report" title="Reports"><span class="count"></span></button>
+          </div>
+          <label class="switch push" data-for="raids" data-icon="bot" title="Bots attack on their own"><input type="checkbox" role="switch" id="peace"></label>
+          <div class="row push" data-for="friends">
+            <button type="button" id="acceptAll" data-icon="check" title="Accept all requests"></button>
+            <button type="button" class="danger" id="partAll" data-icon="trash" title="Unfriend all"></button>
+            <button type="button" class="pick" id="befriend" value="" data-icon="addFriend" title="Add friend"><span></span></button>
+          </div>
+          <div class="row push" data-for="guild">
+            <button type="button" id="tuneGuild" data-icon="tune" title="Edit guild"></button>
+            <button type="button" class="pick" id="enlist" value="" data-icon="guild" title="Guild"><span></span></button>
+          </div>
+          <button type="button" class="push" id="returnAll" data-for="thefts" data-icon="undo" title="Return all gems"></button>
+          <button type="button" class="push" id="forgive" data-for="reports" data-icon="check" title="Forget reports"></button>
+        </div>
+        <div class="pane" data-for="raids">
+          <form id="raid">
+            <div id="duel">
+              <span class="fact" id="self" role="img" data-icon="home" title="Home"><span class="cut"></span></span>
+              <button type="button" id="turn" data-icon="turn" title="Swap"></button>
+              <span class="sign" id="toward" role="img" data-icon="toward" title="Raids"></span>
+              <button type="button" class="pick" id="other" data-icon="thief" title="Thief"><span></span></button>
+            </div>
+            <div class="row">
+              <button type="button" class="pick" id="outcome" value="" data-icon="outcome" title="Outcome"><span></span></button>
+              <button type="button" class="pick" id="plan" aria-expanded="false" aria-controls="planBox" data-icon="tune" title="Deaths, time, lock, potions"><span></span></button>
+              <button class="main" id="send" data-icon="swords" title="Send"></button>
+            </div>
+          </form>
+          <div class="row" id="war" hidden>
+            <span id="thief"></span>
+            <button class="danger" id="stop" data-icon="expel" title="Expel thief"></button>
+            <button id="cancel" data-icon="cross" title="Cancel raid"></button>
+          </div>
+          <p class="dim" id="hint"></p>
+          <div class="scroll">
+            <p class="none" id="quiet" data-icon="swords">Not raided yet</p>
+            <table id="logBox">
+              <thead><tr><th>Raider</th><th data-icon="clock" title="How long ago"></th><th data-icon="star" title="Stars"></th>
+                <th class="number" data-icon="gold" title="Gold"></th><th class="number" data-icon="gem" title="Gem"></th><th class="number" data-icon="skull" title="Thief deaths"></th></tr></thead>
+              <tbody id="log"></tbody></table>
+          </div>
+        </div>
+        <div class="pane scroll" data-for="friends"><p class="none" id="lonely" data-icon="friends">No friends</p><div id="friends"></div></div>
+        <div class="pane scroll" data-for="guild"><p class="none" id="loner" data-icon="guild">No guild</p><div id="mates"></div></div>
+        <div class="pane scroll" data-for="thefts"><p class="none" id="whole" data-icon="robbed">Nothing stolen</p>
+          <table id="theftBox"><thead><tr><th>Gem</th><th data-icon="thief" title="Thief"></th><th data-icon="clock" title="How long ago"></th><th></th></tr></thead><tbody id="thefts"></tbody></table></div>
+        <div class="pane scroll" data-for="reports"><p class="none" id="clean" data-icon="report">No reports</p>
+          <table id="reportBox"><thead><tr><th>Reported by</th><th>Reason</th><th data-icon="clock" title="How long ago"></th></tr></thead><tbody id="reports"></tbody></table></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="panel log" aria-label="Events and console">
+    <div id="out" role="log" aria-label="Events and replies" tabindex="0"></div>
+    <form class="row" id="console">
+      <label class="field" data-icon="prompt" title="Command"><input id="line" placeholder="help" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <button data-icon="send" title="Send"></button>
+    </form>
+  </section>
+</main>
+<nav id="views" aria-label="What is on screen" hidden>
+  <button data-view="list" data-icon="friends" title="Accounts"><span>Accounts</span></button>
+  <button data-view="card" data-icon="person" title="Card"><span>Card</span></button>
+  <button data-view="log" data-icon="prompt" title="Events"><span>Events</span></button>
+</nav>
+
+<dialog id="stoneBox" aria-labelledby="stoneTitle">
+  <form id="stone">
+    <div class="cap"><h2 id="stoneTitle"></h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+    <div class="stones" id="colours" role="radiogroup" aria-label="Color"></div>
+    <label class="field" data-icon="gem" title="Value"><input type="number" name="worth" min="1" required></label>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row">
+      <button type="button" class="danger" id="stoneRemove" data-icon="trash" title="Remove gem"></button>
+      <button type="button" id="stoneMove" data-icon="ritual" title="To totem"></button>
+      <button type="button" id="stoneHall" data-icon="vault" title="To Treasure Hall"></button>
+      <button class="main push" id="stoneSave" data-icon="check" title="Done"><span></span></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="busyBox" aria-labelledby="busyTitle">
+  <form id="busy">
+    <h2 id="busyTitle"></h2>
+    <p class="dim">Break it off and save?</p>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row"><button type="button" data-close autofocus>Cancel</button><button class="danger push">Break off and save</button></div>
+  </form>
+</dialog>
+<dialog id="clashBox" class="wide" aria-labelledby="clashTitle">
+  <form id="mine">
+    <div class="cap"><h2 id="clashTitle">The player changed this first</h2><span class="sign" id="clashLeft" role="timer" data-icon="ice" title="Frozen"><span></span></span></div>
+    <div id="clash"><table>
+      <thead><tr><th></th><th>Before</th><th>Player's</th><th>Mine</th></tr></thead>
+      <tbody id="parts"></tbody></table></div>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row"><button type="button" data-close>Keep editing</button><button type="button" class="push" id="theirs">Keep the player's</button><button class="main">Save mine</button></div>
+  </form>
+</dialog>
+<dialog id="moreBox" aria-labelledby="moreTitle">
+  <form id="crowd">
+    <div class="cap"><h2 id="moreTitle">New bots</h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row">
+      <label class="field" data-icon="bot" title="How many"><input type="number" name="count" min="1" max="50" value="10" required></label>
+      <button class="main push" data-icon="check" title="Add"><span>Add</span></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="guildBox" aria-labelledby="guildTitle">
+  <form id="guild" autocomplete="off">
+    <div class="cap"><h2 class="cut" id="guildTitle"></h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+    <label class="field" data-icon="guild" title="Name"><input name="name" minlength="3" maxlength="16" required></label>
+    <div class="row">
+      <label class="field" data-icon="level" title="Level"><input type="number" name="level" min="1" required></label>
+      <label class="field" data-icon="crystal" title="XP"><input type="number" name="xp" min="0" required></label>
+      <label class="field" data-icon="gem" title="Minimum rating to join"><input type="number" name="least" min="0" max="2147483647" required></label>
+      <button type="button" class="pick" name="arena" value="" data-icon="league" title="Arena"><span></span></button>
+    </div>
+    <div id="badges" role="radiogroup" aria-label="Crest"></div>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row">
+      <button type="button" class="danger" id="disband" data-icon="trash" title="Disband guild"></button>
+      <button type="button" id="battle" data-icon="finish" title="End guild battle"></button>
+      <button class="main push" data-icon="check" title="Save"><span>Save</span></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="sureBox" aria-labelledby="sureTitle">
+  <form id="sure">
+    <h2 id="sureTitle"></h2>
+    <p class="dim" id="sureText"></p>
+    <p id="sureNames"></p>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row"><button type="button" data-close autofocus>Cancel</button><button class="danger push" id="sureYes"></button></div>
+  </form>
+</dialog>
+<dialog id="letterBox" aria-labelledby="letterTitle">
+  <form id="letter">
+    <div class="cap"><h2 class="cut" id="letterTitle"></h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+    <label class="field"><input name="title" maxlength="60" placeholder="Title" aria-label="Title" autocomplete="off"></label>
+    <textarea name="text" maxlength="600" rows="5" placeholder="Text" aria-label="Text"></textarea>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row">
+      <label class="field" data-icon="gold" title="Give gold"><input type="number" name="gold" min="0" placeholder="0"></label>
+      <label class="field" data-icon="orb" title="Give orbs"><input type="number" name="orbs" min="0" placeholder="0"></label>
+      <button class="main push" id="letterSend" data-icon="send" title="Send"><span>Send</span></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="giftBox" aria-labelledby="giftTitle">
+  <form id="gift" autocomplete="off">
+    <div class="cap"><h2 class="cut" id="giftTitle"></h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+    <p class="dim">Added to what they have</p>
+    <div class="goods" id="giftGoods"></div>
+    <div class="goods" id="giftPotions"></div>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row"><button class="main push" id="giftSend" data-icon="gift" title="Give"><span>Give</span></button></div>
+  </form>
+</dialog>
+<dialog id="editBox" aria-labelledby="editTitle">
+  <form id="edit" autocomplete="off">
+    <div class="cap"><h2 class="cut" id="editTitle"></h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+    <div class="row">
+      <button type="button" class="pick" id="editWhat" value="level" data-icon="tune" title="What to change"><span></span></button>
+      <div class="group" id="editModes" role="group" aria-label="How to change">
+        <button type="button" data-mode="set" data-icon="equal" title="Set to"></button>
+        <button type="button" data-mode="add" data-icon="plus" title="Add"></button>
+        <button type="button" data-mode="cut" data-icon="minus" title="Subtract"></button>
+      </div>
+      <label class="field" id="editCount" data-icon="other" title="How much"><input type="number" name="count" placeholder="–" required></label>
+      <button type="button" id="editMost" data-icon="most" title="Maximum"></button>
+      <button type="button" class="pick" id="editChoice" value="" data-icon="check" title="To what"><span></span></button>
+    </div>
+    <p class="dim" id="editNote"></p>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row"><button class="main push" id="editSend" data-icon="check" title="Change"><span>Change</span></button></div>
+  </form>
+</dialog>
+<dialog id="doneBox" aria-labelledby="doneTitle">
+  <form id="done">
+    <div class="cap"><h2 id="doneTitle"></h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+    <div id="doneList"></div>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row"><button type="button" id="doneMark" data-icon="check" title="Select only those that failed"><span>Select them</span></button><button class="main push" id="doneAgain"></button></div>
+  </form>
+</dialog>
+<dialog id="newsBox" aria-labelledby="newsTitle">
+  <div class="cap"><h2 id="newsTitle">News</h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+  <div id="newsList" class="lines"></div>
+  <form id="newsForm" class="under">
+    <label class="field"><input name="title" maxlength="60" placeholder="Title" aria-label="Title" autocomplete="off"></label>
+    <textarea name="text" maxlength="1000" rows="4" placeholder="Text" aria-label="Text"></textarea>
+    <div class="row">
+      <label class="field"><input name="button" maxlength="24" placeholder="Button" aria-label="Button" autocomplete="off"></label>
+      <label class="field"><input type="url" name="link" maxlength="300" placeholder="Link" aria-label="Link" autocomplete="off" required disabled></label>
+    </div>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row">
+      <button type="button" id="photo" data-icon="image" title="Choose picture"></button>
+      <img id="photoSeen" alt="" hidden>
+      <button type="button" id="photoOff" data-icon="cross" title="Remove picture" hidden></button>
+      <input type="file" id="photoFile" accept="image/*" hidden>
+      <button class="main push" data-icon="send" title="Publish"><span>Publish</span></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="codeBox" aria-labelledby="codeTitle">
+  <div class="cap"><h2 id="codeTitle">Promo codes</h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+  <div id="codeList" class="lines"></div>
+  <form id="codeForm" class="under" autocomplete="off">
+    <div class="row">
+      <label class="field"><input name="code" minlength="3" maxlength="20" placeholder="Code" aria-label="Code" required></label>
+      <label class="field" data-icon="person" title="How many players can use it"><input type="number" name="most" min="1" placeholder="All"></label>
+    </div>
+    <div class="goods" id="codeGoods"></div>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row"><button class="main push" data-icon="plus" title="Create"><span>Create</span></button></div>
+  </form>
+</dialog>
+<dialog id="fairBox" class="wide" aria-labelledby="fairTitle">
+  <div class="cap"><h2 id="fairTitle">Events</h2><button type="button" data-close data-icon="cross" title="Close"></button></div>
+  <div id="fairList"></div>
+  <p class="bad" data-wrong role="alert" hidden></p>
+  <div class="row"><button type="button" class="push" id="fairAll" data-icon="calendar" title="All five will start on their own, as in the game"><span>All by calendar</span></button></div>
+</dialog>
+<dialog id="closeBox" aria-labelledby="closeTitle">
+  <form id="closing">
+    <h2 id="closeTitle">Close for maintenance?</h2>
+    <p class="dim">All players will be kicked out and cannot log in. Game time stops for bots too.</p>
+    <label class="field" data-icon="clock" title="For how many minutes"><input type="number" name="minutes" min="1" max="1440" value="15" required>min</label>
+    <p class="bad" data-wrong role="alert" hidden></p>
+    <div class="row"><button type="button" data-close autofocus>Cancel</button><button class="danger push">Close server</button></div>
+  </form>
+</dialog>
+
+<div class="drawer" id="editsBox" popover="manual" role="group" aria-label="What is changed"></div>
+<div class="drawer" id="layoutBox" popover="manual" role="group" aria-label="Trap layout">
+  <h3 id="schemeTitle"></h3>
+  <svg id="scheme" viewBox="-24 -24 944 560" role="img" aria-label="Dungeon map"></svg>
+  <div class="facts" id="odds"></div>
+  <div class="row" id="demand">
+    <button type="button" class="pick" id="hardness" value="4" data-icon="skull" title="Difficulty and how many thieves, newcomers and regulars equally, pass on the first try"><span></span></button>
+    <button type="button" class="pick" value="" data-icon="other" title="First trap"><span></span></button>
+    <button type="button" class="pick" value="" data-icon="other" title="Second trap"><span></span></button>
+    <button type="button" class="pick" value="" data-icon="other" title="Third trap"><span></span></button>
+  </div>
+  <div class="row">
+    <button type="button" class="main" id="seekLayout" data-icon="wand" title="Find a layout"><span></span></button>
+    <button type="button" id="dropLayout" data-icon="cross" title="Cancel"></button>
+    <button type="button" class="main push" id="useLayout" data-icon="check" title="Put into the dungeon. The player is disconnected and gets a letter"><span>Apply</span></button>
+  </div>
+</div>
+<div class="drawer" id="levelBox" popover="manual" role="group" aria-label="Traps, Tower and Tree of Tears"></div>
+<div class="drawer" id="thingBox" popover="manual" role="group" aria-label="Potions, artifacts, tears, quests, Bazaar">
+  <label class="field seeker" data-icon="search" title="Find"><input type="search" placeholder="Find" autocomplete="off"></label>
+  <div class="columns">
+    <div id="thingCounts"></div>
+    <div class="set" id="stall">
+      <div class="cap"><h3></h3><button type="button" id="restock" data-icon="dice" title="Lay out new goods" aria-pressed="false"></button></div>
+      <div id="lots"></div>
+    </div>
+  </div>
+</div>
+<div class="drawer" id="mindBox" popover="manual" role="group" aria-label="Bot's powers"></div>
+<div class="drawer" id="doorBox" popover="manual" role="group" aria-label="Dungeon skin, door stickers and trap costumes">
+  <label class="field seeker" data-icon="search" title="Find"><input type="search" placeholder="Find" autocomplete="off"></label>
+  <div class="columns">
+    <div class="set"><div class="cap"><h3>Dungeon skin</h3><span class="tools" id="skinTools"></span></div><div id="skins"></div></div>
+    <div id="doorCounts"></div>
+  </div>
+</div>
+<div class="drawer" id="magicBox" popover="manual" role="group" aria-label="Spells"></div>
+<div class="drawer" id="hallBox" popover="manual" role="group" aria-label="Treasure Hall"><div id="hallCounts"></div></div>
+<div class="drawer" id="planBox" popover="manual" role="group" aria-label="What the raid will be like">
+  <div class="set"><h3>Empty – bot decides</h3>
+    <label class="amount" data-icon="skull"><span>Deaths</span><input type="number" id="deaths" form="raid" min="0" placeholder="–"></label>
+    <label class="amount" data-icon="clock"><span>Minutes</span><input type="number" id="minutes" form="raid" min="1" placeholder="–"></label>
+    <label class="amount" data-icon="lock"><span id="perTry">Lock attempts</span><input type="number" id="tries" form="raid" min="1" placeholder="–"></label>
+  </div>
+  <div class="set"><h3>Potions</h3><div id="brews"></div></div>
+</div>
+<div class="drawer" id="suitBox" popover="manual" role="group" aria-label="Costumes">
+  <div class="row">
+    <label class="field" data-icon="search" title="Find"><input id="suitFind" type="search" placeholder="Costume" autocomplete="off"></label>
+    <button type="button" id="suitOwn" data-icon="person" title="Owned only" aria-pressed="false"></button>
+    <span class="tools" id="suitTools"></span>
+  </div>
+  <div id="suits"></div>
+</div>
+<div id="menu" popover="manual">
+  <div id="seekBox">
+    <label class="field" data-icon="search" title="Find"><input id="seek" type="search" placeholder="Name or ID" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="options"></label>
+    <div class="group" id="sorts" role="group" aria-label="Who to show">
+      <button type="button" data-sort="people" data-icon="person" title="Players"></button>
+      <button type="button" data-sort="bots" data-icon="bot" title="Bots"></button>
+    </div>
+  </div>
+  <div id="options" role="listbox"></div>
+  <p class="dim" id="rest"></p>
+</div>
+<div id="said" role="status" popover="manual"></div>
+<div id="tip" popover="manual" aria-hidden="true"></div>
+
+</body>
+</html>

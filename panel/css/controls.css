@@ -1,0 +1,90 @@
+/* Fields, buttons, numbers and chips. */
+input, textarea, button { font: inherit; color: var(--text); margin: 0; border: 0; border-radius: var(--round); }
+button { display: inline-flex; align-items: center; justify-content: center; gap: var(--sm); height: var(--tall); padding: 0 9px; background: var(--button); color: var(--dim); white-space: nowrap; cursor: pointer; user-select: none; touch-action: manipulation; }
+button[data-icon]:not(:has(span)) { flex: none; width: var(--tall); padding: 0; }
+button:hover { background: var(--hover); color: var(--text); }
+button[aria-pressed=true] { background: var(--glow); color: var(--gold); }
+button.main { background: var(--glow); color: var(--gold); }
+button.main:hover { background: rgb(237 182 75 / .22); }
+button.danger { color: var(--bad); }
+button.danger:hover, button.danger[aria-pressed=true] { background: var(--ember); color: var(--bad); }
+button:disabled, button[aria-disabled=true], button[aria-disabled=true]:hover { background: var(--button); color: var(--dim); cursor: default; }
+button:disabled, [aria-disabled=true]:not(input) { opacity: .42; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+textarea { width: 100%; padding: 7px 9px; background: var(--well); resize: vertical; }
+textarea:focus, .field:focus-within { outline: 1.5px solid var(--gold); outline-offset: -1px; }
+::placeholder { color: var(--dim); opacity: 1; }
+
+.field { display: flex; align-items: center; gap: var(--sm); min-width: 0; height: var(--tall); padding: 0 var(--md); background: var(--well); border-radius: var(--round); color: var(--dim); cursor: text; }
+.field:hover { background: #171411; }
+.field:has([aria-disabled=true]) { opacity: .5; }
+.field span { white-space: nowrap; }
+.field input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0; background: none; outline: none; }
+input[type=number] { appearance: textfield; font-variant-numeric: tabular-nums; }
+input::-webkit-inner-spin-button, input::-webkit-search-cancel-button { display: none; }
+
+/* choice field */
+.pick { flex: 0 1 auto; justify-content: start; min-width: 0; padding: 0 var(--md); background: var(--well); }
+.pick > span { flex: 1; overflow: hidden; text-overflow: ellipsis; text-align: left; color: var(--text); }
+.pick > span:empty { display: none; }
+.pick::after { content: ""; flex: none; width: 6px; height: 6px; margin: -3px 2px 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); opacity: .7; }
+.pick[aria-expanded=true] { background: var(--hover); }
+.pick[aria-expanded=true]::after { transform: translateY(3px) rotate(-135deg); }
+
+/* number with side buttons: width by the number, the number is short while untouched */
+.dial { display: inline-flex; flex: none; align-items: center; gap: 1px; }
+.digits { position: relative; flex: none; width: calc(var(--n) * 1ch + 4px); height: 24px; font-variant-numeric: tabular-nums; }
+.digits :is(input, .short) { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; text-align: center; line-height: 24px; }
+.digits input { background: none; outline: none; }
+.digits .short { color: var(--text); pointer-events: none; }
+.digits.none .short { color: var(--dim); }
+.digits.open .short, .digits:not(.open) input { opacity: 0; }
+button.step { flex: none; width: calc(var(--low) - 4px); height: calc(var(--low) - 4px); padding: 0; border-radius: 6px; background: none; opacity: .55; touch-action: none; }
+:is(.field, .amount):is(:hover, :focus-within) button.step:enabled { opacity: 1; }
+button.step:hover:enabled { background: var(--hover); }
+button.step:disabled { background: none; opacity: .2; }
+.step .icon { width: 12px; height: 12px; stroke-width: 2.4; }
+.field:has(.dial) { flex: none; justify-self: start; gap: 3px; padding-right: var(--xs); }
+
+/* thin bar below: how much there is of what is needed */
+.gauge { position: relative; overflow: hidden; }
+.gauge::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--gold); opacity: .75; transform: scaleX(var(--share, 0)); transform-origin: left; }
+
+.edited { box-shadow: inset 0 0 0 1px var(--trim); }                 /* in the draft, not saved yet */
+span.edited { border-radius: var(--round); }
+.group { display: flex; gap: 1px; }
+.group > [aria-pressed=true] { background: var(--hover); color: var(--text); }      /* gold marks only what is selected, changed or awaits a decision */
+.group > button { border-radius: 0; }
+.group > button:first-child { border-radius: var(--round) 0 0 var(--round); }
+.group > button:last-child { border-radius: 0 var(--round) var(--round) 0; }
+.count { color: var(--text); }
+.count:empty { display: none; }
+button:not(:has(.count:not(:empty))):has(.count) { width: var(--tall); padding: 0; }
+.switch { display: flex; align-items: center; gap: var(--md); min-height: var(--tall); cursor: pointer; }
+.switch input { appearance: none; flex: none; width: 32px; height: 18px; padding: 3px; border-radius: 9px; background: var(--hover); cursor: pointer; }
+.switch input::before { content: ""; display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--dim); }
+.switch input:checked { background: var(--glow); }
+.switch input:checked::before { background: var(--gold); transform: translateX(14px); }
+
+.facts { display: flex; flex-wrap: wrap; gap: var(--xs); }
+.fact, .sign, .figure { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fact { height: var(--tall); padding: 0 var(--md); border-radius: var(--round); background: var(--well); color: var(--text); }
+:is(.fact, .sign, .figure) > .icon { color: var(--dim); }
+.figure .icon { width: 14px; height: 14px; }
+.fact.bad, .fact.bad .icon { color: var(--bad); }
+[data-icon=redGuard] .icon { color: #f0776a; }
+[data-icon=blueGuard] .icon { color: #7fb1f2; }
+
+/* check box: empty, checked, or dashed when not all are selected */
+.tick { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border: 1.5px solid var(--edge); border-radius: 5px; color: transparent; }
+.tick .icon { width: 12px; height: 12px; stroke-width: 3; }
+[aria-checked=true] > .tick, input:checked + .tick { border-color: var(--gold); background: var(--gold); color: var(--page); }
+[aria-checked=mixed] > .tick { border-color: var(--gold); background: linear-gradient(var(--gold), var(--gold)) center / 8px 2px no-repeat; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 5px 12px 5px 0; text-align: left; white-space: nowrap; }
+th { padding-top: 0; font-weight: 400; color: var(--dim); }
+th .icon { vertical-align: -3px; }
+tbody tr { border-top: 1px solid var(--line); }
+th:last-child, td:last-child { padding-right: 0; }
+th.number, td.number { text-align: right; }

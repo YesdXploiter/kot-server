@@ -1,0 +1,16 @@
+# Made by the build
+/target/
+
+# Yours: keys, copies of the game, accounts. Never publish them
+/certs/
+/apk/
+/data/
+/backup/
+/side/
+/next/
+/private/
+/.cargo/
+*.apk
+*.so
+*.key
+*.keystore

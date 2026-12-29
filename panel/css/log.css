@@ -1,0 +1,12 @@
+/* Events and console. */
+#out { position: relative; overflow: auto; font: 12.5px/1.6 var(--mono); }
+#out p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#out .event { display: flex; gap: 14px; }
+#out time { flex: none; }
+#out time, #out .asked { color: var(--dim); }
+#out .quiet > :not(time) { color: var(--soft); }                   /* bot doings are quieter than people's */
+#out .asked::before { content: "> "; }
+#out .link { display: block; min-width: 0; font: inherit; color: inherit; white-space: pre-wrap; user-select: text; }
+#out .link:active { transform: none; }
+#console { flex-wrap: nowrap; }
+#console .field { flex: 1; font-family: var(--mono); }

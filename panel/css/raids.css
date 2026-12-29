@@ -1,0 +1,37 @@
+/* Raid, friends, guild, log. */
+#side { min-height: var(--tall); }
+#tabs button { padding: 0 10px; }
+#tabs .ask > .icon { color: var(--gold); }
+#side .pick { max-width: 190px; }
+.pane { display: flex; flex: 1; flex-direction: column; gap: var(--md); min-height: 0; }
+.scroll { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 90px; overflow: auto; }
+.scroll > :not(.none) { flex: none; }
+.scroll thead { position: sticky; top: 0; z-index: 1; background: var(--panel); }
+/* who on whom: thief always left, home right */
+#raid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sm); }
+#duel { display: flex; align-items: center; gap: var(--sm); }
+#duel.into { flex-direction: row-reverse; }
+#self, #other { flex: 1 1 0; min-width: 0; font-size: 14px; }
+#toward { width: 28px; justify-content: center; }
+#outcome { flex: 1; }
+#plan > span { display: none; }
+#war { padding: var(--xs) var(--xs) var(--xs) 10px; border-radius: var(--round); background: var(--ember); font-size: 13px; }
+#war #thief { flex: 1; }
+#hint { font-size: 13px; }
+.bond { display: flex; align-items: center; gap: var(--md); min-height: calc(var(--low) + 10px); font-size: 13px; }
+.bond + .bond { border-top: 1px solid var(--line); }
+.bond .icon { width: 14px; height: 14px; }
+.bond > .icon { color: var(--dim); }
+.bond button[data-icon] { width: var(--low); height: var(--low); margin-left: -6px; background: none; }
+.bond button[data-icon]:hover { background: var(--hover); }
+#thefts .gem, #clash .gem { display: inline-block; width: 26px; height: 26px; margin: -4px 5px -4px 0; vertical-align: middle; }
+#thefts button { height: var(--low); }
+@container (max-width: 800px) { th, td { padding-right: 7px; } }
+@media (min-width: 1300px) and (min-height: 600px) {
+  #blank { height: calc(100% - var(--log) - var(--md)); }
+  .sheet { grid-template: "top top" auto "totem raids" minmax(0, 1fr) "totem ." var(--log) / var(--side) minmax(0, 1fr); }
+}
+@media (min-width: 1900px) and (min-height: 600px) {
+  #blank { height: 100%; }
+  .sheet { grid-template: "top top" auto "totem raids" minmax(0, 1fr) / clamp(404px, (100dvh - 258px) * .575 + 20px, 500px) minmax(0, 1fr); }
+}

@@ -1,0 +1,42 @@
+/* Storage and totem. Pictures, places and sizes are the game's; --u is its pixel, it gets smaller only when space is short. */
+.vault { container-type: inline-size; }
+.board { --u: min(.8px, 100cqw / 384); display: grid; align-content: start; justify-items: center; height: 100%; gap: calc(12 * var(--u)); }
+@media (min-width: 660px) { @container card (min-width: 540px) { .vault { container-type: size; } .board { --u: min(1.25px, 100cqw / 384, 100cqh / 668); } } }      /* next to raids: as much as fits */
+.slots { display: flex; justify-content: center; }
+#cells { display: grid; grid-template-columns: repeat(3, auto); align-items: center; }
+.slots button { position: relative; isolation: isolate; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); padding: 0; opacity: 1; --w: 120; --h: 120; --x: 60; --y: 51; --tag: 12; --low: 81; }
+.slots button, .slots button:hover, .slots button[aria-disabled=true] { background: none; }
+.slots button[aria-disabled=true] { opacity: 1; }
+.slots button::before { content: ""; position: absolute; z-index: -1; left: calc(var(--w) * var(--u) / 2); top: 0; width: calc(var(--wide, var(--w)) * var(--u)); height: calc(var(--high, var(--h)) * var(--u)); background: 0 0 / 100% 100%; transform: translateX(-50%); }
+.slots button:hover:not([aria-disabled=true])::before { filter: brightness(1.3); }
+#cells button { --wide: 102; --high: 102; }
+.slots button.edited { box-shadow: none; }
+.slots button.edited::before { border-radius: 50%; outline: 2px dashed var(--gold); outline-offset: calc(-3 * var(--u)); }
+#sockets button { --w: 143; --h: 146; --x: 69; --y: 71; --tag: 23; --low: 111; margin: calc(30 * var(--u)) calc(-11.5 * var(--u)) 0; }
+#sockets .left { --x: 74; --tag: 25; }
+#sockets .left::before { transform: translateX(-50%) scaleX(-1); }
+#sockets .middle { --w: 153; --h: 153; --x: 76; --y: 80; --tag: 33; --low: 123; z-index: 1; margin: 0 calc(-16.5 * var(--u)) calc(8 * var(--u)); }
+.gem { background-size: 500% 900%; background-position: calc((var(--c) - 1) * 25%) calc((var(--k) - 1) * 12.5%); }
+.slots .gem { position: absolute; left: calc((var(--x) - 54) * var(--u)); top: calc((var(--y) - 54) * var(--u)); width: calc(108 * var(--u)); height: calc(108 * var(--u)); }
+.slots .tag { position: absolute; left: calc(var(--tag) * var(--u)); top: calc(var(--low) * var(--u)); width: calc(96 * var(--u)); height: calc(38 * var(--u)); padding: 0 calc(5 * var(--u)) 0 calc(35 * var(--u)); background-size: 100% 100%;
+  color: #5f3526; font: 600 condensed max(11px, 19 * var(--u)) / calc(37 * var(--u)) Bahnschrift, "Arial Narrow", sans-serif; letter-spacing: -.01em; word-spacing: -.04em; text-align: center; }
+.slots .fire::after { content: ""; position: absolute; z-index: -1; left: calc((var(--x) - 66) * var(--u)); top: calc((var(--y) - 66) * var(--u)); width: calc(132 * var(--u)); height: calc(132 * var(--u)); border-radius: 50%; background: radial-gradient(#fffbc4, #f4e65ae0 45%, #e9b44c50 62%, transparent 70%); }
+.slots .fire .gem { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fff6a8); }
+.slots .locked { display: grid; place-items: center; width: calc(56 * var(--u)); height: calc(56 * var(--u)); margin: calc(4 * var(--u)) auto; border: calc(3 * var(--u)) solid #4a332a; border-radius: 50%; color: #7d5442; }
+.slots .locked::before { content: none; }
+.slots .locked .icon { width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
+.slots .locked:hover:enabled { border-color: #7d5442; color: #a87458; }
+.slots .locked:disabled { opacity: .4; }
+.locked .icon { width: 50%; height: 50%; stroke-width: 4; }
+.stones { display: flex; justify-content: space-between; }
+.stones label { padding: 2px; border-radius: 9px; cursor: pointer; }
+.stones label:has(:checked) { background: var(--hover); box-shadow: 0 0 0 1.5px var(--gold); }
+.stones label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.stones input { position: absolute; opacity: 0; }
+.stones .gem { display: block; width: 46px; height: 46px; }
+
+.gem { background-image: url("../img/gems.webp"); }
+#cells button::before { background-image: url("../img/cell.webp"); }
+#sockets button::before { background-image: url("../img/eye.webp"); }
+#sockets .middle::before { background-image: url("../img/middle.webp"); }
+.slots .tag { background-image: url("../img/tag.webp"); }

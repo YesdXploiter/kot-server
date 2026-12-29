@@ -1,0 +1,21 @@
+{
+  "first": [
+    {"id": "COMPLETE_3RD_RITUAL", "count": "third ritual", "text": "@MISSION_TOTEM_RITUALS", "goals": [1], "orbs": 20},
+    {"id": "STEAL_2ND_STONE", "count": "second stone", "text": "@MISSION_MULTIPLAYER_STONES", "goals": [1], "orbs": 30},
+    {"id": "COMPLETE_1ST_RITUAL_WITH_2_STONES", "count": "pairs", "text": "Complete a ritual with two gems", "goals": [1], "orbs": 0},
+    {"id": "TUTORIAL_STEAL_GOLD", "count": "gold", "text": "@MISSION_MULTIPLAYER_GOLD", "goals": [2000], "orbs": 0},
+    {"id": "REACH_LEVEL", "count": "level", "text": "@REACH_LEVEL", "goals": [10], "orbs": 0, "tears": 5},
+    {"id": "PASS_MAZE", "count": "mazes", "text": "@PASS_MAZE", "goals": [1], "orbs": 0, "tears": 50}
+  ],
+  "later": [
+    {"id": "COLLECT_X_STARS_IN_SINGLEPLAYER", "count": "stars", "text": "@MISSION_SINGLEPLAYER_STARS", "goals": [9, 24, 48, 80, 112, 150, 200, 250, 300, 336]},
+    {"id": "STEAL_X_GOLD_FROM_OTHER_PLAYERS", "count": "gold", "text": "@MISSION_MULTIPLAYER_GOLD", "goals": [20000, 30000, 50000, 100000, 200000, 300000, 300000, 1000000, 3000000]},
+    {"id": "FINISH_X_TOTEM_RITUALS", "count": "rituals", "text": "@XMAS_FINISH_X_TOTEM_RITUALS", "goals": [6, 6, 8, 15, 15, 25, 25, 50, 50]},
+    {"id": "EDIT_DUNGEON", "count": "edits", "text": "@MISSION_DUNGEON_EDIT", "goals": [1]},
+    {"id": "STEAL_X_STONES_FROM_OTHER_PLAYERS", "count": "stones", "text": "@MISSION_MULTIPLAYER_STONES", "goals": [5, 5, 10, 15, 15, 25, 25, 50, 50]},
+    {"id": "UPGRADE_LOCK_TO_X_LEVEL", "count": "door", "text": "@MISSION_UPGRADE_LOCK", "goals": [3, 5, 8, 12, 18, 27]},
+    {"id": "GAIN_X_RATING", "count": "rating", "text": "@MISSION_RATING", "goals": [2000, 4000, 7000, 10000, 15000, 25000, 40000, 60000, 100000]},
+    {"id": "UPGRADE_LOCK_PICKS_TO_LEVEL_X", "count": "picks", "text": "@MISSION_UPGRADE_LOCKPICKS", "goals": [3, 5, 8, 12, 18, 25, 31]},
+    {"id": "COLLECT_X_STONES_FROM_STONE_MINES", "count": "mined", "text": "@MISSION_STONES_FROM_MINES", "goals": [3, 7, 15, 25, 50, 100]}
+  ]
+}

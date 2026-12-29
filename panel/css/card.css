@@ -1,0 +1,71 @@
+/* Card: who it is, what they have, their home. */
+#blank { align-content: center; justify-self: stretch; height: 100%; margin: 0; }
+.sheet { display: grid; gap: var(--md); grid-template: "top" "totem" "raids" / minmax(0, 1fr); }
+@media (min-width: 660px) { @container card (min-width: 540px) {          /* two full-height columns; in a very low window the whole card scrolls */
+  .sheet { grid-template: "top top" auto "totem raids" minmax(416px, 1fr) / minmax(0, 46%) minmax(0, 1fr); height: 100%; }
+} }
+.top { grid-area: top; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--md); min-width: 0; }
+.totem { grid-area: totem; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); gap: var(--md); }
+.raids { grid-area: raids; display: flex; flex-direction: column; gap: var(--md); min-height: 0; }
+.who { gap: var(--md); }
+.who .title { flex: 0 1 auto; min-width: 0; margin-left: -4px; background: none; }
+.who .title:is(:hover, :focus-within) { background: var(--well); }
+.title input { field-sizing: content; min-width: 40px; max-width: 300px; font: 600 19px var(--head); }
+#code { flex: none; height: var(--low); padding: 0 var(--sm); background: none; font-size: 13px; }
+#code:hover { background: var(--hover); }
+#about { flex: 1 1 110px; font-size: 13px; }
+.acts { flex: none; flex-wrap: nowrap; gap: 1px; }
+.acts button { background: none; }
+.acts button:hover { background: var(--hover); }
+.acts button.danger:hover, .acts [aria-pressed=true] { background: var(--ember); }
+.save { flex: none; flex-wrap: nowrap; padding-left: var(--md); border-left: 1px solid var(--line); }
+.save:not(.on) :is(#edits, #undo) { visibility: hidden; }          /* the buttons keep their space, else they move from under the mouse */
+.save:not(.on) #keep { background: none; }
+#edits > span { color: var(--gold); font-weight: 600; }
+.top .group > :is(.pick, .field) { min-width: 0; border-radius: var(--round) 0 0 var(--round); }
+.top .group > :last-child { border-radius: 0 var(--round) var(--round) 0; }
+.top .group > button:last-child { background: var(--well); }
+.top .group > button:last-child:hover { background: var(--hover); }
+.top .group { min-width: 0; }
+.top .pick { max-width: 210px; }
+#rating { font-weight: 600; }
+#rating .icon { color: var(--gold); }
+#health { font-size: 13px; }
+#shield { flex: none; }
+.top > .row { column-gap: 6px; }
+.top i { margin: 0; }
+.home .pick { gap: 4px; padding: 0 6px; }
+.home > :is(#suit, .group:has(.pick)) { flex: 0 1 auto; min-width: 96px; }
+/* no room for two lines: fields flow one after another, rows align only names, numbers keep their size */
+@container card (max-width: 890px) {
+  .top { display: flex; flex-wrap: wrap; gap: var(--sm); }
+  .who { flex: 0 0 100%; flex-wrap: nowrap; min-width: 0; }
+  .top > .row:not(.who) { display: contents; }
+  .top > .row:not(.who) > i { display: none; }
+  .top .pick { gap: 4px; max-width: none; padding: 0 6px; }
+  .top .field { padding-left: 6px; }
+  .top > .row > :is(#door, #suit, .group:has([name=league], [name=throne])) { flex: 1 1 auto; }
+  .top .group > .pick { flex: 1; }
+  .home > :is(#door, #suit, .group:has([name=throne])) { order: 1; }          /* small things first: the last row keeps what will fill it */
+  #shield { margin-left: 0; }
+  #about { flex-basis: 0; }
+  .save { padding-left: 0; border: 0; }
+  .save:not(.on) :is(#edits, #undo) { display: none; }
+}
+@container card (max-width: 750px) {                                 /* totem already: two lines are enough if extras are removed */
+  .totem .row { gap: var(--xs); }
+  .totem .pick { gap: 4px; padding: 0 6px; }
+  .totem .field { padding-left: 6px; }
+  .group:has(#finish:not([hidden])) #start[aria-disabled=true] { display: none; }
+}
+@container card (min-width: 540px) and (max-width: 700px) { .totem [data-icon=ritual] .step, #ritual > .icon { display: none; } }
+@container card (min-width: 540px) and (max-width: 640px) { :is(#mind, #things, #layout, #levels, #magic, #shield)::after { content: none; } }
+@media (max-width: 759.9px) { @container card (min-width: 540px) { .totem [data-icon=ritual] .step, #ritual > .icon { display: none; } } }
+@container card (max-width: 350px) { .totem [data-icon=ritual] .step { display: none; } }
+@container card (max-width: 540px) {                                 /* name on a line, buttons under it */
+  .who { flex-wrap: wrap; row-gap: 2px; }
+  .who::before { content: ""; order: 1; flex: 0 0 100%; }
+  .who > :is(#about, .acts, .save) { order: 2; }
+  .save { margin-left: auto; }
+}
+@container card (min-width: 890.1px) { .home { flex-wrap: nowrap; } .home > :is(.field, .group:not(:has(.pick)), #layout, #levels, #magic, #door) { flex: none; } }

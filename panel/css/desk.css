@@ -1,0 +1,63 @@
+/* The desk: it does not scroll, the panels do. */
+body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; overflow: hidden; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--md) 14px; padding: var(--md) 10px var(--md) 14px; }
+.bar h1 { display: flex; align-items: center; gap: var(--md); }
+.bar h1 svg { width: 20px; height: 20px; }
+.bar h1 path { fill: #b9812a; }
+.bar h1 path + path { fill: var(--gold); }
+.bar i, .top i { flex: none; width: 1px; height: 16px; margin: 0 2px; background: var(--line); }        /* divider between things of different meaning */
+#tools > button, #running > button { background: none; }
+#tools > button:hover, #running > button:hover { background: var(--hover); }
+#running { gap: 2px; }
+#running button { padding: 0 var(--sm); font-size: 13px; }
+#running .icon { color: var(--gold); }
+#halt { flex: 1 0 100%; padding: var(--sm) var(--sm) var(--sm) 10px; border-radius: var(--round); background: var(--glow); color: var(--gold); }
+#halt time { font-weight: 600; }
+#lost { position: fixed; z-index: 4; top: 10px; left: 50%; display: flex; align-items: center; gap: var(--md); margin-left: -105px; padding: var(--sm) 14px; border-radius: 99px; background: #45231d; color: var(--bad); box-shadow: var(--shade); }
+.lost .desk { opacity: .75; }
+
+.desk { display: grid; gap: var(--md); min-height: 0; padding: 0 var(--md) var(--md); }
+.panel { min-width: 0; padding: 10px; background: var(--panel); border-radius: var(--wide-round); box-shadow: inset 0 1px rgb(255 255 255 / .025); }
+.list { grid-area: list; container-type: inline-size; display: grid; grid-template: auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: var(--md); min-height: 0; }
+.card { grid-area: card; min-width: 0; min-height: 0; overflow: auto; border-radius: var(--wide-round); container: card / size; outline: none; }
+.log { grid-area: log; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--md); min-height: 0; }
+.card, .scroll, #rows, #out, #options, #suits, #clash, .lines, .drawer, #doneList { overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }        /* scrolled to the end - what is under stays put */
+
+/* Three desk layouts. What is inside the panels is decided by their own width, not the window's. */
+.desk { grid-template: "list card" minmax(0, 1fr) "log card" clamp(116px, 19vh, 220px) / clamp(252px, 31%, 400px) minmax(0, 1fr); }
+@media (min-width: 1300px) and (min-height: 600px) {                                        /* totem full height, events under raids: the feed lies over the empty corner of the card */
+  .desk { --log: clamp(130px, 27vh, 400px); --side: clamp(338px, (100dvh - 258px) * .575 + 20px, 404px); grid-template: "list card" minmax(0, 1fr) / clamp(430px, 32%, 600px) minmax(0, 1fr); }
+  .log { grid-area: card; align-self: end; height: var(--log); margin-left: calc(var(--side) + var(--md)); }
+  .desk:has(#sheet[hidden]) .log { margin-left: 0; }
+}
+@media (min-width: 1900px) and (min-height: 600px) {                                        /* plenty of room: events in their own column */
+  .desk { grid-template: "list card log" minmax(0, 1fr) / clamp(490px, 25%, 640px) minmax(0, 1fr) clamp(340px, 19%, 560px); }
+  .log, .desk:has(#sheet[hidden]) .log { grid-area: log; align-self: stretch; height: auto; margin: 0; }
+}
+
+/* narrow window: one of three on screen, the choice is below */
+#views { display: none; }
+#back { display: none; }
+@media (max-width: 859.9px) {
+  .desk { grid-template: "one" minmax(0, 1fr) / minmax(0, 1fr); }
+  .desk > * { grid-area: one; }
+  .desk[data-view=list] > :not(.list), .desk[data-view=card] > :not(.card), .desk[data-view=log] > :not(.log) { display: none; }
+  #views:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--panel); padding-bottom: env(safe-area-inset-bottom); }
+  #views button { position: relative; flex-direction: column; gap: 1px; height: 50px; border-radius: 0; background: none; font-size: 11px; }
+  #views .icon { width: 20px; height: 20px; }
+  #views .ask::after { content: ""; position: absolute; top: 7px; left: calc(50% + 10px); width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  #back { display: inline-flex; }
+}
+/* phone */
+@media (max-width: 759.9px) {
+  .bar { gap: var(--xs); padding: var(--sm) var(--md); }
+  .bar h1 span, #running, #uptime > .icon, #tools i { display: none; }
+  .top i { display: none; }
+  #tools { flex-wrap: nowrap; gap: 0; }
+  #uptime { overflow: hidden; }
+  .save { display: none; }
+  .save.on { position: fixed; z-index: 3; left: var(--md); right: var(--md); bottom: calc(58px + env(safe-area-inset-bottom)); display: flex; padding: var(--sm); border: 1px solid var(--edge); border-radius: 12px; background: var(--panel); box-shadow: var(--shade); }
+  .save.on #keep { flex: 1; }
+  .card:has(.save.on) { padding-bottom: 60px; }
+}
+@media (max-width: 379.9px) { #tools button { width: 36px; } }
