@@ -1,5 +1,7 @@
 # Private server for King of Thieves 2.85
 
+[![build](https://github.com/YesdXploiter/kot-server/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/YesdXploiter/kot-server/actions/workflows/build.yml) [![release](https://img.shields.io/github/v/release/YesdXploiter/kot-server)](https://github.com/YesdXploiter/kot-server/releases/latest)
+
 A server for the original King of Thieves client, written from scratch in Rust. Raids, rituals, guilds, leagues, events, contracts, mail and chat work, and bots live in the world like ordinary players. It is made for playing at home, alone or with friends.
 
 This is an unofficial fan project. King of Thieves, its name, art and texts belong to Nazara Technologies, which bought the game from its developer, ZeptoLab, in 2025. The project is not connected with either of them.
